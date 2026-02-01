@@ -1,0 +1,245 @@
+.conversations-page {
+  min-height: 100%;
+}
+
+.conversations-header {
+  margin-bottom: 1rem;
+}
+
+.conversations-header h1 {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.conversations-header p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.conversations-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 1rem;
+  min-height: 500px;
+}
+
+@media (max-width: 768px) {
+  .conversations-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.conversations-list-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.conversations-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.conversations-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.conversations-item-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.conversations-item-delete {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  color: var(--text-muted);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.conversations-item:hover .conversations-item-delete {
+  opacity: 1;
+}
+
+.conversations-item-delete:hover {
+  color: #f87171;
+  background: rgba(239, 68, 68, 0.15);
+}
+
+.conversations-item:hover {
+  background: var(--surface-hover);
+}
+
+.conversations-item.selected {
+  background: rgba(245, 158, 11, 0.15);
+  border-left: 3px solid var(--accent);
+}
+
+.conversations-item-id {
+  display: block;
+  font-size: 0.85rem;
+  font-family: monospace;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.conversations-item-date {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.conversations-item-count {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+.conversations-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.conversations-pagination button {
+  padding: 0.4rem 0.75rem;
+  background: var(--surface-hover);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+}
+
+.conversations-pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.conversations-detail-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+.conversations-detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.conversations-detail-header h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.conversations-detail-delete {
+  padding: 0.4rem 0.75rem;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.conversations-detail-delete:hover {
+  color: #f87171;
+  border-color: rgba(239, 68, 68, 0.5);
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.conversations-detail h2 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.conversations-detail-meta {
+  margin: 0 0 1rem 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.conversations-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.conversations-msg {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+.conversations-msg.user {
+  background: rgba(59, 130, 246, 0.15);
+  margin-left: 1rem;
+}
+
+.conversations-msg.assistant {
+  background: var(--assistant-msg);
+  margin-right: 1rem;
+}
+
+.conversations-msg-role {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+  color: var(--text-muted);
+}
+
+.conversations-msg-content {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.conversations-msg-source {
+  display: inline-block;
+  margin-top: 0.35rem;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: capitalize;
+}
+
+.conversations-loading,
+.conversations-empty {
+  padding: 2rem;
+  text-align: center;
+  color: var(--text-muted);
+}
